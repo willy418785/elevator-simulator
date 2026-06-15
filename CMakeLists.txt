@@ -33,3 +33,27 @@ target_link_libraries(elevator_simulator
         elevator_core
 )
 
+enable_testing()
+
+function(add_elevator_test test_name source_file)
+    add_executable(${test_name}
+        ${source_file}
+    )
+
+    target_include_directories(${test_name}
+        PRIVATE
+            ${PROJECT_SOURCE_DIR}/tests
+    )
+
+    target_link_libraries(${test_name}
+        PRIVATE
+            elevator_core
+    )
+
+    add_test(NAME ${test_name} COMMAND ${test_name})
+endfunction()
+
+add_elevator_test(elevator_tests tests/elevator_tests.cpp)
+add_elevator_test(organizer_tests tests/organizer_tests.cpp)
+add_elevator_test(ui_tests tests/ui_tests.cpp)
+add_elevator_test(integration_tests tests/integration_tests.cpp)
